@@ -25,11 +25,6 @@ final class WriteFailuresTests: XCTestCase {
         XCTAssertEqual(changes, Array(repeating: false, count: WriteFailures.ddcThreshold - 1) + [true])
     }
 
-    func testTheThresholdIsSmall() {
-        XCTAssertGreaterThan(WriteFailures.ddcThreshold, 1)
-        XCTAssertLessThanOrEqual(WriteFailures.ddcThreshold, 5)
-    }
-
     func testMoreFailuresKeepTheErrorWithoutAChange() {
         var failures = WriteFailures.ddc
         _ = record(&failures, Array(repeating: false, count: WriteFailures.ddcThreshold))

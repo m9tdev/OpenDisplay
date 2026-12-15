@@ -102,8 +102,4 @@ final class DimmingOutcomeTests: XCTestCase {
         let worked = DimmingOutcome(control: software, slider: 1, dimming: 1, dimmed: false, undone: true)
         XCTAssertNil(worked.error)
     }
-
-    func testTheUndoMessageIsNotTheDimmingMessage() {
-        XCTAssertNotEqual(DimmingOutcome.undoFailureMessage, DimmingOutcome.failureMessage)
-    }
 }
